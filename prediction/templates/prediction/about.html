@@ -1,0 +1,218 @@
+{% extends 'prediction/base.html' %}
+
+{% block extra_css %}
+<style>
+    /* Consistent Human-Made Background */
+    body {
+        background-color: #f7f3e9; 
+        background-image: radial-gradient(#d8d4ca 0.5px, transparent 0.5px);
+        background-size: 15px 15px;
+        min-height: 100vh;
+        color: #333;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding-top: 2rem;
+    }
+
+    .page-header h1 {
+        font-family: 'Georgia', serif;
+        font-weight: 900;
+        color: #2c2c2c;
+    }
+
+    /* The "Paper Sheet" Card */
+    .card {
+        background: #ffffff;
+        border: 1px solid #e2ded0;
+        box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.03); 
+        padding: 2.5rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        color: #333;
+        font-family: 'Georgia', serif;
+        margin-bottom: 1.5rem;
+        border-left: 5px solid #667eea;
+        padding-left: 1rem;
+    }
+
+    /* Pipeline Step Boxes */
+    .pipeline-step {
+        padding: 1.5rem;
+        background: #fcfbf7;
+        border: 1px solid #eee;
+        border-radius: 4px;
+        text-align: center;
+        transition: transform 0.2s;
+    }
+
+    .pipeline-step:hover {
+        transform: translateY(-5px);
+        border-color: #667eea;
+    }
+
+    /* Technology Tags */
+    .tech-tag {
+        padding: 1rem;
+        border-radius: 4px;
+        border-left: 4px solid currentColor;
+        background: rgba(0,0,0,0.02);
+    }
+
+    /* Ledger Table */
+    .ledger-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #333;
+    }
+
+    .ledger-table thead tr {
+        background: #333;
+        color: white;
+    }
+
+    .ledger-table th, .ledger-table td {
+        padding: 1rem;
+        border: 1px solid #eee;
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    code {
+        background: #eee;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        display: block;
+        margin-top: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>ℹ️ Project Documentation</h1>
+    <p style="font-style: italic; color: #666;">Student Attendance Prediction System - ML Case Study</p>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2 class="section-title">🎓 Project Overview</h2>
+        <p style="font-size: 1.1rem; line-height: 1.8; font-family: 'Georgia', serif;">
+            This project explores the intersection of academic variables and environmental factors to predict student turnout. 
+            By analyzing 15 distinct features—ranging from GPA to atmospheric conditions—the system provides a 
+            data-driven approach to understanding student behavior.
+        </p>
+
+        <div style="background: #2c2c2c; padding: 2rem; border-radius: 4px; color: #f7f3e9; margin-top: 2rem;">
+            <h3 style="margin-bottom: 1rem; font-family: 'Georgia', serif;">🎯 Core Objectives</h3>
+            <ul style="list-style: none; padding-left: 0; font-family: 'Courier New', Courier, monospace;">
+                <li style="margin-bottom: 0.5rem;">[✔] Comprehensive Exploratory Data Analysis (EDA)</li>
+                <li style="margin-bottom: 0.5rem;">[✔] Cross-Algorithm Performance Benchmarking</li>
+                <li style="margin-bottom: 0.5rem;">[✔] Deployment via Django Web Framework</li>
+                <li style="margin-bottom: 0.5rem;">[✔] Real-time Inference Interface</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title">🤖 Machine Learning Pipeline</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+            <div class="pipeline-step">
+                <div style="font-size: 2rem;">📊</div>
+                <h4 style="color: #667eea;">1. Collection</h4>
+                <p style="font-size: 0.9rem;">10,514 Records</p>
+            </div>
+            <div class="pipeline-step">
+                <div style="font-size: 2rem;">🔍</div>
+                <h4 style="color: #667eea;">2. EDA</h4>
+                <p style="font-size: 0.9rem;">Statistical Viz</p>
+            </div>
+            <div class="pipeline-step">
+                <div style="font-size: 2rem;">⚙️</div>
+                <h4 style="color: #667eea;">3. Prep</h4>
+                <p style="font-size: 0.9rem;">Feature Scaling</p>
+            </div>
+            <div class="pipeline-step">
+                <div style="font-size: 2rem;">🎯</div>
+                <h4 style="color: #667eea;">4. Training</h4>
+                <p style="font-size: 0.9rem;">5 ML Models</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title">🔧 Technical Stack</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <div class="tech-tag" style="color: #1976d2;">
+                <strong>Backend</strong><br>Django 4.2
+            </div>
+            <div class="tech-tag" style="color: #388e3c;">
+                <strong>Analysis</strong><br>Pandas & NumPy
+            </div>
+            <div class="tech-tag" style="color: #7b1fa2;">
+                <strong>ML Engine</strong><br>Scikit-Learn
+            </div>
+            <div class="tech-tag" style="color: #f57c00;">
+                <strong>Visualization</strong><br>Seaborn
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title">📚 Implemented Algorithms</h2>
+        <div style="font-family: 'Georgia', serif;">
+            <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                <strong>1. Logistic Regression:</strong> Baseline linear classification.
+            </div>
+            <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                <strong>2. Random Forest:</strong> Ensemble decision trees.
+            </div>
+            <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                <strong>3. XGBoost:</strong> Optimized gradient boosting.
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title">📊 Dataset Features</h2>
+        <div style="overflow-x: auto;">
+            <table class="ledger-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Description</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>gpa</td><td>Grade Point Average (0.0-4.0)</td><td>Numerical</td></tr>
+                    <tr><td>distance_km</td><td>Distance from campus</td><td>Numerical</td></tr>
+                    <tr><td>weather_condition</td><td>Meteorological status</td><td>Categorical</td></tr>
+                    <tr><td style="color: #667eea;">attended</td><td><strong>Target Variable (0/1)</strong></td><td>Binary</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title">🚀 Implementation Steps</h2>
+        <div style="display: grid; gap: 1rem;">
+            <div style="background: #fcfbf7; padding: 1rem; border: 1px solid #ddd;">
+                <strong>Step 1: Training</strong>
+                <code>python train_model.py</code>
+            </div>
+            <div style="background: #fcfbf7; padding: 1rem; border: 1px solid #ddd;">
+                <strong>Step 2: Server</strong>
+                <code>python manage.py runserver</code>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

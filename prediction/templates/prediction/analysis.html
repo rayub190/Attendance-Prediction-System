@@ -1,0 +1,234 @@
+{% extends 'prediction/base.html' %}
+
+{% block extra_css %}
+<style>
+    /* Consistent Human-Made Background */
+    body {
+        background-color: #f7f3e9; /* Warm parchment/paper tone */
+        background-image: radial-gradient(#d8d4ca 0.5px, transparent 0.5px);
+        background-size: 15px 15px;
+        min-height: 100vh;
+        color: #333;
+    }
+
+    /* Page Header Styling */
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding-top: 2rem;
+    }
+
+    .page-header h1 {
+        font-family: 'Georgia', serif;
+        font-weight: 900;
+        color: #2c2c2c;
+        letter-spacing: -1px;
+    }
+
+    /* The "Paper Sheet" Card */
+    .card {
+        background: #ffffff;
+        border: 1px solid #e2ded0;
+        box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.03); 
+        padding: 2.5rem;
+        border-radius: 8px;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    /* Section Headings */
+    .section-title {
+        color: #333;
+        font-family: 'Georgia', serif;
+        margin-bottom: 1.5rem;
+        border-left: 5px solid #667eea;
+        padding-left: 1rem;
+    }
+
+    /* Ledger Style Table */
+    .ledger-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 2rem;
+        border: 1px solid #333;
+    }
+
+    .ledger-table thead tr {
+        background: #333;
+        color: white;
+    }
+
+    .ledger-table th, 
+    .ledger-table td {
+        padding: 1rem;
+        border: 1px solid #eee;
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    .ledger-table tbody tr:nth-child(even) {
+        background-color: #fcfbf7;
+    }
+
+    /* Visualization "Printed Reports" */
+    .viz-grid {
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+        gap: 3rem;
+    }
+
+    .viz-container {
+        text-align: center;
+    }
+
+    .viz-container h3 {
+        font-family: 'Georgia', serif;
+        font-size: 1.1rem;
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+    .viz-container img {
+        width: 100%;
+        border: 10px solid #fff;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        border-radius: 4px;
+        transition: transform 0.3s ease;
+    }
+
+    .viz-container img:hover {
+        transform: scale(1.02) rotate(0.5deg);
+    }
+
+    /* Insight Notes/Post-its */
+    .insight-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .insight-note {
+        padding: 1.5rem;
+        border-radius: 4px;
+        box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+        font-family: 'Georgia', serif;
+    }
+
+    .insight-note h4 {
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+    }
+
+    code {
+        background: #fff;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📊 Data Analysis & Model Performance</h1>
+    <p style="font-style: italic; color: #666;">Document Reference: #{{ user.id|default:"DS-2024" }}-ANALYSIS</p>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2 class="section-title">🤖 Model Performance Comparison</h2>
+        
+        {% if model_comparison %}
+        <div style="overflow-x: auto;">
+            <table class="ledger-table">
+                <thead>
+                    <tr>
+                        <th style="text-align: left;">Model Identifier</th>
+                        <th style="text-align: center;">Accuracy</th>
+                        <th style="text-align: center;">Precision</th>
+                        <th style="text-align: center;">Recall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for model in model_comparison %}
+                    <tr>
+                        <td style="font-weight: 600; color: #667eea;">{{ model.Model }}</td>
+                        <td style="text-align: center;">{{ model.Accuracy|floatformat:4 }}</td>
+                        <td style="text-align: center;">{{ model.Precision|floatformat:4 }}</td>
+                        <td style="text-align: center;">{{ model.Recall|floatformat:4 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div style="background: #fff3cd; padding: 1.5rem; border: 1px dashed #856404; color: #856404;">
+            <h4>⚠️ DATA NOT FOUND</h4>
+            <p>Training logs missing. Run: <code>python train_model.py</code></p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2 class="section-title">📈 Visual Analysis</h2>
+        
+        <div class="viz-grid">
+            <div class="viz-container">
+                <h3>Model Comparison</h3>
+                <img src="/static/visualizations/model_comparison.png" alt="Model Comparison">
+            </div>
+
+            <div class="viz-container">
+                <h3>Confusion Matrix</h3>
+                <img src="/static/visualizations/confusion_matrix.png" alt="Confusion Matrix">
+                
+            </div>
+
+            <div class="viz-container">
+                <h3>Target Distribution</h3>
+                <img src="/static/visualizations/target_distribution.png" alt="Target Distribution">
+            </div>
+
+            <div class="viz-container">
+                <h3>Correlation Heatmap</h3>
+                <img src="/static/visualizations/correlation_heatmap.png" alt="Correlation Heatmap">
+            </div>
+
+            <div class="viz-container">
+                <h3>Feature Distributions</h3>
+                <img src="/static/visualizations/feature_distributions.png" alt="Feature Distributions">
+            </div>
+
+            <div class="viz-container">
+                <h3>Attendance by Categories</h3>
+                <img src="/static/visualizations/attendance_by_categories.png" alt="Attendance by Categories">
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 4rem;">
+        <h2 style="font-family: 'Georgia', serif; margin-bottom: 1.5rem;">📋 Key Insights Summary</h2>
+        
+        <div class="insight-grid">
+            <div class="insight-note" style="background: #e8f5e9; border-top: 4px solid #4caf50;">
+                <h4 style="color: #2e7d32;">🎯 High Accuracy</h4>
+                <p>Consistent results across various testing subsets prove high model reliability.</p>
+            </div>
+
+            <div class="insight-note" style="background: #e3f2fd; border-top: 4px solid #2196f3;">
+                <h4 style="color: #1565c0;">📊 Balanced Dataset</h4>
+                <p>Minimal bias detected between 'Attend' and 'Absent' historical records.</p>
+            </div>
+
+            <div class="insight-note" style="background: #f3e5f5; border-top: 4px solid #9c27b0;">
+                <h4 style="color: #7b1fa2;">🔗 Strong Correlations</h4>
+                <p>Academic performance (GPA) remains the #1 indicator for student commitment.</p>
+            </div>
+
+            <div class="insight-note" style="background: #fff3e0; border-top: 4px solid #ff9800;">
+                <h4 style="color: #ef6c00;">🌦️ Weather Impact</h4>
+                <p>Adverse conditions show a non-linear but clear impact on attendance rates.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

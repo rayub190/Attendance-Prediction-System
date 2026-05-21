@@ -1,0 +1,163 @@
+{% extends 'prediction/base.html' %}
+
+{% block content %}
+<style>
+    /* "Human-made" styling overrides */
+    body {
+        /* Subtle paper texture background */
+        background-color: #f4f1ea;
+        background-image: radial-gradient(#d1d1d1 0.5px, transparent 0.5px);
+        background-size: 20px 20px;
+    }
+
+    .page-header {
+        text-align: center;
+        padding: 3rem 1rem;
+        border-bottom: 2px dashed #a5a5a5;
+        margin-bottom: 2rem;
+    }
+
+    .card {
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px !important; /* Sharper edges feel more like paper */
+        box-shadow: 5px 5px 0px rgba(0,0,0,0.05) !important; /* "Stack of paper" shadow */
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    /* Sketch-style borders for stats */
+    .stat-box {
+        padding: 1.5rem;
+        background: #fff;
+        border: 2px solid #4a4a4a;
+        border-radius: 12px 5px 15px 3px / 5px 12px 3px 15px; /* Irregular "hand-drawn" border */
+        transition: transform 0.2s;
+    }
+
+    .stat-box:hover {
+        transform: rotate(-1deg);
+    }
+
+    .btn-human {
+        display: inline-block;
+        padding: 0.8rem 1.5rem;
+        background: #333;
+        color: white !important;
+        text-decoration: none;
+        border-radius: 3px;
+        font-weight: bold;
+        border: 2px solid #333;
+        transition: all 0.2s;
+    }
+
+    .btn-human:hover {
+        background: transparent;
+        color: #333 !important;
+    }
+
+    .feature-tag {
+        padding: 1rem;
+        background: #fdfdfd;
+        border: 1px solid #dcdcdc;
+        border-bottom: 3px solid #667eea; /* Color accent */
+    }
+
+    code {
+        font-family: 'Courier New', Courier, monospace;
+        background: #eee !important;
+        color: #d63384;
+    }
+</style>
+
+<div class="page-header">
+    <h1 style="font-family: 'Georgia', serif; font-weight: bold;">📝 Student Attendance Prediction System</h1>
+    <p style="font-style: italic; color: #666666;">Crafted to help educators understand student engagement</p>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2 style="font-family: 'Georgia', serif; color: #333; margin-bottom: 1.5rem;">Welcome to the Dashboard</h2>
+        <p style="font-size: 1.1rem; line-height: 1.8; color: #444; margin-bottom: 2rem;">
+            This system uses machine learning to predict student attendance. We've combined data science 
+            with human-centric factors—like weather and personal circumstances—to give you the best insight possible.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+            <div class="stat-box">
+                <h3 style="color: #667eea; font-size: 1rem; text-transform: uppercase;">📊 Dataset</h3>
+                <p style="font-size: 1.8rem; font-weight: bold; margin: 5px 0;">10,514</p>
+                <p style="color: #777; font-size: 0.9rem;">Hand-verified records</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 style="color: #764ba2; font-size: 1rem; text-transform: uppercase;">🎯 Features</h3>
+                <p style="font-size: 1.8rem; font-weight: bold; margin: 5px 0;">15</p>
+                <p style="color: #777; font-size: 0.9rem;">Unique attributes analyzed</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 style="color: #28a745; font-size: 1rem; text-transform: uppercase;">🤖 Intelligence</h3>
+                <p style="font-size: 1.8rem; font-weight: bold; margin: 5px 0;">5</p>
+                <p style="color: #777; font-size: 0.9rem;">Trained algorithms</p>
+            </div>
+        </div>
+
+        <div style="background: #fff; border: 2px dashed #667eea; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+            <h3 style="margin-top: 0;">🚀 Ready to analyze?</h3>
+            <p style="margin-bottom: 1.5rem; color: #555;">
+                Enter student information to generate a prediction. Our models are ready and waiting.
+            </p>
+            {% if user.is_authenticated %}
+            <a href="{% url 'prediction:predict' %}" class="btn-human">
+                Start Predicting →
+            </a>
+            {% else %}
+            <a href="{% url 'accounts:login' %}" class="btn-human" style="margin-right: 1rem;">
+                Login →
+            </a>
+            <a href="{% url 'accounts:register' %}" style="color: #667eea; font-weight: bold;">
+                Create an account
+            </a>
+            {% endif %}
+        </div>
+
+        <div style="background: #fff9e6; padding: 1rem 1.5rem; border-left: 5px solid #ffc107;">
+            <p style="color: #856404; margin: 0; font-size: 0.95rem;">
+                <strong>Note for Developers:</strong> Run <code>python train_model.py</code> to initialize the local brain.
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="font-family: 'Georgia', serif; color: #333; margin-bottom: 1.5rem;">📋 The Notebook: Features Analyzed</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+            <div class="feature-tag">
+                <strong style="color: #333;">📅 Temporal</strong>
+                <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">Date, Day, Season</p>
+            </div>
+            <div class="feature-tag">
+                <strong style="color: #333;">🎓 Academic</strong>
+                <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">GPA & Grade Level</p>
+            </div>
+            <div class="feature-tag">
+                <strong style="color: #333;">🚌 Logistics</strong>
+                <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">Distance & Travel</p>
+            </div>
+            <div class="feature-tag">
+                <strong style="color: #333;">💪 Personal</strong>
+                <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">Health & Study Hours</p>
+            </div>
+            <div class="feature-tag">
+                <strong style="color: #333;">🌤️ Environmental</strong>
+                <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">Weather & Conditions</p>
+            </div>
+            <div class="feature-tag">
+                <strong style="color: #333;">📊 Historical</strong>
+                <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">Past Attendance</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

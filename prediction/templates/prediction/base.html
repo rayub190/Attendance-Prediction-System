@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ title }}{% endblock %} - Attendance Prediction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Georgia', serif;
+            /* Consistent Parchment Background */
+            background-color: #f7f3e9; 
+            background-image: radial-gradient(#d8d4ca 0.5px, transparent 0.5px);
+            background-size: 15px 15px;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Clean, Minimalist Navbar */
+        .navbar {
+            background: #ffffff;
+            padding: 1rem 2rem;
+            border-bottom: 2px solid #333; /* Strong ledger line */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+            font-family: 'Georgia', serif;
+        }
+
+        .navbar-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .navbar-menu a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .navbar-menu a:hover {
+            color: #667eea;
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Global Card Styling */
+        .card {
+            background: white;
+            border: 1px solid #e2ded0;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.03);
+            margin-bottom: 2rem;
+        }
+
+        /* Header reflects the grounded report style */
+        .page-header {
+            text-align: center;
+            color: #333;
+            padding: 3rem 0 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Georgia', serif;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        /* Buttons: Replaced gradients with solid "Ink" colors */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #333;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: #333;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #555;
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #eee;
+        }
+
+        .footer {
+            background: #ffffff;
+            padding: 2.5rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid #e2ded0;
+        }
+
+        .footer p {
+            color: #888;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'prediction:home' %}" class="navbar-brand">🎓 Attendance Predictor</a>
+            <ul class="navbar-menu">
+                <li><a href="{% url 'prediction:home' %}">Home</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'prediction:predict' %}">Predict</a></li>
+                <li><a href="{% url 'prediction:analysis' %}">Analysis</a></li>
+                <li><a href="{% url 'prediction:about' %}">About</a></li>
+                <li><a href="{% url 'accounts:profile' %}">Profile</a></li>
+                <li><a href="{% url 'accounts:logout' %}">Logout</a></li>
+                {% else %}
+                <li><a href="{% url 'prediction:about' %}">About</a></li>
+                <li><a href="{% url 'accounts:login' %}">Login</a></li>
+                <li><a href="{% url 'accounts:register' %}">Sign Up</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div style="max-width: 1200px; margin: 1rem auto; padding: 0 2rem;">
+        {% for message in messages %}
+        <div style="padding: 1rem; border-radius: 4px; margin-bottom: 1rem; font-family: 'Courier New', monospace;
+                    {% if message.tags == 'success' %}background: #e8f5e9; color: #1b5e20; border: 1px solid #c3e6cb;
+                    {% elif message.tags == 'error' %}background: #ffebee; color: #b71c1c; border: 1px solid #f5c6cb;
+                    {% else %}background: #e3f2fd; color: #0d47a1; border: 1px solid #bee5eb;{% endif %}">
+            <strong>•</strong> {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+        <p>TERMINAL LOG: 2026 Attendance Prediction System | Distributed under Academic License</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
